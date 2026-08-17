@@ -4,17 +4,30 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:backend": ".venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload --reload-dir backend",
+    "dev:wise": ".venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001 --reload --reload-dir backend",
+    "dev:all": ".venv/bin/python scripts/dev.py",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:backend": ".venv/bin/python -m pytest backend/tests",
+    "test:wise": ".venv/bin/python -m pytest backend/tests/test_wise_comparison.py"
   },
   "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "lucide-react": "^1.31.0",
+    "mammoth": "^1.12.1",
+    "motion": "^13.1.0",
     "next": "16.3.0",
+    "pdf-parse": "^2.4.5",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "read-excel-file": "^9.3.10",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
